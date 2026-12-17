@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>ผังห้อง HSA MRB · 16 แร็ค · เลือกแบบเลขแร็ค</title>
+<style>
+body{margin:0;background:#F3F5F4;font-family:"Leelawadee UI",Tahoma,sans-serif;color:#101814}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+h1{font-size:24px;margin:0 0 4px} p.sub{color:#5B6862;margin:0 0 18px}
+.card{background:#fff;border:1px solid #E3E8E5;border-radius:16px;padding:16px 20px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:20px} .card p{margin:0 0 8px;color:#5B6862}
+svg{width:100%;height:auto;display:block}
+.note{font-size:14px;color:#5B6862}
+</style></head><body><div class="wrap">
+<h1>ห้อง HSA MRB · 16 แร็ค (มุมมองจากด้านบน)</h1>
+<p class="sub">2 แถว แถวละ 8 แร็ค หันหลังชนกันเป็นเกาะกลางห้อง · หยิบงานได้จากทางเดินทั้ง 2 ฝั่ง · ประตูอยู่ฝั่งหัวแถว ใกล้แร็ค 1 · แต่ละแร็ค 3 ชั้น (A ล่าง · B กลาง · C บน)</p>
+<div id="out"></div>
+<p class="note">ลูกศรสีเขียว = ทิศเดินหยิบงานเรียงตามเลขแร็ค · เส้นหนาสีดำกลางเกาะ = ด้านหลังของแร็คที่ชนกัน · หน้าแร็ค (ที่วางถาด) หันออกทางเดิน</p>
+</div>
+<script>
+const W = 1000, H = 330, X0 = 170, RW = 96, RH = 62, YT = 112, YB = YT + RH + 6;
+function rack(x, y, n, faceUp){
+  const fy = faceUp ? y : y + RH - 8;
+  return `<g><rect x="${x}" y="${y}" width="${RW - 6}" height="${RH}" rx="6" fill="#ECF7E6" stroke="#3A8A28" stroke-width="1.5"/>
+    <rect x="${x}" y="${fy}" width="${RW - 6}" height="8" rx="3" fill="#6EBE49"/>
+    <text x="${x + (RW - 6) / 2}" y="${y + RH / 2 + 9}" text-anchor="middle" font-size="24" font-weight="800" fill="#101814">${n}</text></g>`;
+}
+function plan(top, bottom, arrows){
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3A8A28"/></marker></defs>
+  <rect x="120" y="10" width="${W - 140}" height="${H - 20}" rx="10" fill="#fff" stroke="#93A19A" stroke-width="2"/>
+  <rect x="${X0 - 10}" y="40" width="${8 * RW + 10}" height="56" fill="#FFF6DA" opacity=".7"/><text x="${X0 + 4 * RW}" y="73" text-anchor="middle" font-size="15" fill="#8A5E00">ทางเดิน (หยิบงานแถวบน)</text>
+  <rect x="${X0 - 10}" y="${YB + RH + 16}" width="${8 * RW + 10}" height="56" fill="#FFF6DA" opacity=".7"/><text x="${X0 + 4 * RW}" y="${YB + RH + 49}" text-anchor="middle" font-size="15" fill="#8A5E00">ทางเดิน (หยิบงานแถวล่าง)</text>
+  <rect x="96" y="${YT + 10}" width="30" height="${2 * RH - 14}" fill="#257de0"/><text x="60" y="${YT + RH + 8}" text-anchor="middle" font-size="16" font-weight="700" fill="#257de0">ประตู</text>
+  <line x1="${X0 - 4}" x2="${X0 + 8 * RW - 6}" y1="${YT + RH + 3}" y2="${YT + RH + 3}" stroke="#101814" stroke-width="4"/>`;
+  top.forEach((n, i) => s += rack(X0 + i * RW, YT, n, true));
+  bottom.forEach((n, i) => s += rack(X0 + i * RW, YB, n, false));
+  s += arrows + '</svg>';
+  return s;
+}
+const A = plan([1,2,3,4,5,6,7,8], [9,10,11,12,13,14,15,16],
+  `<path d="M${X0 + 30},28 H${X0 + 8 * RW - 40}" stroke="#3A8A28" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+   <path d="M${X0 + 30},${H - 18} H${X0 + 8 * RW - 40}" stroke="#3A8A28" stroke-width="3" fill="none" marker-end="url(#ah)"/>`);
+const B = plan([1,2,3,4,5,6,7,8], [16,15,14,13,12,11,10,9],
+  `<path d="M${X0 + 30},28 H${X0 + 8 * RW + 20} V${H - 18} H${X0 + 40}" stroke="#3A8A28" stroke-width="3" fill="none" marker-end="url(#ah)"/>`);
+document.getElementById('out').innerHTML = `
+ <div class="card"><h2>แบบ ①  1–8 แถวบน · 9–16 แถวล่าง เรียงทางเดียวกัน</h2><p>แร็ค 1 หันหลังชนแร็ค 9 · แร็ค 8 ชนแร็ค 16 · ทั้ง 2 แถวเริ่มนับจากฝั่งประตู</p>${A}</div>
+ <div class="card"><h2>แบบ ②  1–8 แล้ววนกลับ 9–16 (รูปตัว U)</h2><p>แร็ค 8 หันหลังชนแร็ค 9 · แร็ค 1 ชนแร็ค 16 · เดินรอบเกาะจบที่ประตู</p>${B}</div>`;
+</script></body></html>

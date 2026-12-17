@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>ผังห้อง HSA MRB · 4 แถว · 2 เกาะ แบบตัว U</title>
+<style>
+body{margin:0;background:#F3F5F4;font-family:"Leelawadee UI",Tahoma,sans-serif;color:#101814}
+.wrap{max-width:1000px;margin:0 auto;padding:24px}
+h1{font-size:24px;margin:0 0 4px} p.sub{color:#5B6862;margin:0 0 14px}
+.card{background:#fff;border:1px solid #E3E8E5;border-radius:16px;padding:16px 20px}
+svg{width:100%;height:auto;display:block}
+ul{color:#3d4a55;font-size:15px;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>ห้อง HSA MRB · 2 เกาะ เลขแร็คแบบตัว U (มุมมองจากด้านบน)</h1>
+<p class="sub">4 แถว · แถว 1+2 หันหลังชนกัน = เกาะที่ 1 · แถว 3+4 หันหลังชนกัน = เกาะที่ 2 · ถ้ารวม 16 แร็ค = แถวละ 4 แร็ค</p>
+<div class="card" id="out"></div>
+<ul>
+<li>เส้นดำหนา = หลังแร็คที่ชนกัน · แถบเขียวบนแร็ค = หน้าแร็ค (ด้านที่วางถาด) หันออกทางเดิน</li>
+<li>มีทางเดิน 3 ช่อง: ข้างแถว 1 · <b>ระหว่างแถว 2 กับแถว 3 (ใช้ร่วมกัน 2 แถว)</b> · ข้างแถว 4</li>
+<li>เลขแบบตัว U ในแต่ละเกาะ: เกาะ 1 = แถว 1 นับ 1→4 แล้ววนกลับแถว 2 นับ 5→8 (แร็ค 4 ชนหลังแร็ค 5 · แร็ค 1 ชนหลังแร็ค 8) · เกาะ 2 = 9→12 แล้ววนกลับ 13→16</li><li>ประตู 2 บาน อยู่หัวและท้ายของเกาะที่ 2</li><li>สมมติแถวละ 4 แร็ค (รวม 16) · ลูกศรเขียว = ทิศเดินตามเลขแร็ค</li>
+</ul>
+</div>
+<script>
+const RW = 120, RH = 58, X0 = 230, PER = 4;
+const rows = [ { y: 90, up: true }, { y: 154, up: false }, { y: 300, up: true }, { y: 364, up: false } ];
+const aisles = [ [30, 'ทางเดิน · หยิบงานแถว 1'], [230, 'ทางเดิน · หยิบงานแถว 2 และแถว 3'], [440, 'ทางเดิน · หยิบงานแถว 4'] ];
+let s = `<svg viewBox="0 0 900 510" role="img" aria-label="ผังห้อง 4 แถว 2 เกาะ">
+ <rect x="150" y="10" width="720" height="490" rx="10" fill="#fff" stroke="#93A19A" stroke-width="2"/>`;
+aisles.forEach(([y, t]) => { s += `<rect x="${X0 - 10}" y="${y}" width="${PER * RW + 10}" height="52" fill="#FFF6DA"/><text x="${X0 + PER * RW / 2}" y="${y + 32}" text-anchor="middle" font-size="15" fill="#8A5E00">${t}</text>`; });
+rows.forEach((r, ri) => {
+  s += `<text x="${X0 - 22}" y="${r.y + RH / 2 + 6}" text-anchor="end" font-size="15" font-weight="700" fill="#5B6862">แถว ${ri + 1}</text>`;
+  for (let i = 0; i < PER; i++){
+    const n = ri % 2 === 0 ? ri * PER + i + 1 : ri * PER + PER - i, x = X0 + i * RW, fy = r.up ? r.y : r.y + RH - 8;
+    s += `<rect x="${x}" y="${r.y}" width="${RW - 8}" height="${RH}" rx="6" fill="#ECF7E6" stroke="#3A8A28" stroke-width="1.5"/><rect x="${x}" y="${fy}" width="${RW - 8}" height="8" rx="3" fill="#6EBE49"/><text x="${x + (RW - 8) / 2}" y="${r.y + RH / 2 + 9}" text-anchor="middle" font-size="24" font-weight="800">${n}</text>`;
+  }
+});
+[[151, 'เกาะที่ 1'], [361, 'เกาะที่ 2']].forEach(([y, t]) => { s += `<line x1="${X0 - 4}" x2="${X0 + PER * RW - 8}" y1="${y}" y2="${y}" stroke="#101814" stroke-width="4"/><text x="${X0 + PER * RW + 14}" y="${y + 5}" font-size="14" font-weight="700" fill="#101814">${t}</text>`; });
+s += `<rect x="136" y="306" width="28" height="110" fill="#257de0"/><text x="92" y="366" text-anchor="middle" font-size="16" font-weight="700" fill="#257de0">ประตู 1</text>
+ <rect x="856" y="306" width="28" height="110" fill="#257de0"/><text x="${856 + 14}" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#257de0">ประตู 2</text>
+ <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3A8A28"/></marker></defs>
+ <path d="M${X0 + 20},84 H${X0 + PER * RW + 6} V218 H${X0 + 30}" stroke="#3A8A28" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+ <path d="M${X0 + 20},294 H${X0 + PER * RW + 6} V428 H${X0 + 30}" stroke="#3A8A28" stroke-width="3" fill="none" marker-end="url(#ah)"/></svg>`;
+document.getElementById('out').innerHTML = s;
+</script></body></html>

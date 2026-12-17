@@ -1,0 +1,16 @@
+# live data, logs and backups belong to the server, never to the repository
+data/
+data_*/
+*.log
+*.tmp
+
+# the real database password: copy server-config.example.json to server-config.json on the server
+server-config.json
+
+# Node packages: run "npm install" after cloning
+node_modules/
+
+# lab files: real unit data / not checked for the public repo
+*.xlsx
+*.csv
+training-manual.pdf
